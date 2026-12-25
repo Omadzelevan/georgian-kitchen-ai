@@ -1,0 +1,57 @@
+# Supabase CLI configuration for Georgian Kitchen AI.
+# Start locally with:  supabase start
+# Apply everything:    supabase db reset   (migrations + seed.sql + config.toml buckets)
+# Deploy the function: supabase functions deploy ai-chef
+
+project_id = "georgian-kitchen-ai"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[db.migrations]
+enabled = true
+schema_paths = []
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[realtime]
+enabled = false
+
+[storage]
+enabled = true
+file_size_limit = "5MiB"
+
+[storage.buckets.recipe-media]
+public = true
+file_size_limit = "5MiB"
+allowed_mime_types = ["image/jpeg", "image/png", "image/webp"]
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/**", "http://localhost:4173/**"]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
+[edge_runtime]
+enabled = true
+policy = "per_worker"
+
+# The function performs its own JWT check so that missing/expired sessions are
+# answered with a structured `{ error: { code: "unauthorized" } }` body.
+[functions.ai-chef]
+verify_jwt = false

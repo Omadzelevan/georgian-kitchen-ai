@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------------- */
+/*  Georgian Kitchen AI — typography tokens                                    */
+/*  Georgian (default) uses Noto Serif/Sans Georgian; English uses            */
+/*  Cormorant Garamond for display serif and Inter for body copy.             */
+/* ------------------------------------------------------------------------- */
+:root {
+  --font-display: 'Cormorant Garamond', 'Noto Serif Georgian', Georgia, serif;
+  --font-body: 'Inter', 'Noto Sans Georgian', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html[lang='ka'] {
+  --font-display: 'Noto Serif Georgian', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Noto Sans Georgian', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-[15.5px] leading-relaxed text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold text-ink;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: #803d35;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #803d35;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  [id] {
+    scroll-margin-top: 96px;
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .kicker {
+    @apply font-sans text-[11px] font-semibold uppercase tracking-editorial text-burgundy;
+  }
+
+  html[lang='ka'] .kicker {
+    letter-spacing: 0.08em;
+    font-size: 12px;
+  }
+
+  .rule {
+    @apply h-px w-full bg-line;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-ivory;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-medium text-ink;
+  }
+
+  .field-input {
+    @apply w-full rounded-sm border border-line-strong bg-paper px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-faint transition-colors duration-200 focus:border-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy/15 disabled:cursor-not-allowed disabled:bg-ivory-200 disabled:text-ink-muted;
+  }
+
+  .field-input-error {
+    @apply border-burgundy focus:border-burgundy focus:ring-burgundy/20;
+  }
+
+  .prose-editorial p {
+    @apply text-[16px] leading-[1.85] text-ink-soft;
+  }
+
+  .prose-editorial p + p {
+    @apply mt-4;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-ivory-300/70;
+  }
+
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    background-size: 400px 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  .editorial-quote {
+    @apply font-display text-2xl font-medium italic leading-snug text-ink sm:text-[28px];
+  }
+
+  .checkbox-ink {
+    @apply h-[18px] w-[18px] shrink-0 cursor-pointer appearance-none rounded-xs border border-line-strong bg-paper transition-colors checked:border-burgundy checked:bg-burgundy;
+    background-image: none;
+  }
+
+  .checkbox-ink:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
+    background-size: 13px 13px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

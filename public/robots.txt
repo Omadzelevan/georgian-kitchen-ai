@@ -1,0 +1,12 @@
+# Georgian Kitchen AI — robots.txt
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /my-kitchen
+Disallow: /favorites
+Disallow: /shopping-list
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+
+Sitemap: https://georgiankitchen.ai/sitemap.xml

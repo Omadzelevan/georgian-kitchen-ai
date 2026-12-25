@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "name": "Georgian Kitchen AI — Design Tokens",
+    "description": "Single source of truth for colour, typography, spacing, radii, elevation and motion. Consumed by tailwind.config.ts.",
+    "version": "1.0.0",
+    "updated": "2026-12-26"
+  },
+  "colors": {
+    "ivory": {
+      "DEFAULT": "#F7F4ED",
+      "50": "#FCFBF7",
+      "100": "#F7F4ED",
+      "200": "#F0EBE0",
+      "300": "#E5DDCE",
+      "400": "#D3C8B4"
+    },
+    "ink": {
+      "DEFAULT": "#29251F",
+      "soft": "#4A4339",
+      "muted": "#6E665A",
+      "faint": "#988F81"
+    },
+    "burgundy": {
+      "DEFAULT": "#803D35",
+      "dark": "#632D27",
+      "deep": "#4A211D",
+      "light": "#A25B51",
+      "tint": "#F4E8E5"
+    },
+    "olive": {
+      "DEFAULT": "#78815B",
+      "dark": "#5C6445",
+      "light": "#98A07D",
+      "tint": "#EDEFE4"
+    },
+    "paper": "#FFFFFF",
+    "line": "rgba(41, 37, 31, 0.12)",
+    "line-strong": "rgba(41, 37, 31, 0.24)"
+  },
+  "fontFamily": {
+    "display": ["var(--font-display)", "Georgia", "serif"],
+    "sans": ["var(--font-body)", "system-ui", "sans-serif"]
+  },
+  "letterSpacing": {
+    "editorial": "0.18em",
+    "wide2": "0.28em"
+  },
+  "maxWidth": {
+    "site": "1240px",
+    "prose2": "68ch"
+  },
+  "borderRadius": {
+    "xs": "2px",
+    "sm": "3px",
+    "DEFAULT": "4px",
+    "md": "6px",
+    "lg": "10px"
+  },
+  "boxShadow": {
+    "card": "0 1px 2px rgba(41, 37, 31, 0.04), 0 12px 32px -18px rgba(41, 37, 31, 0.22)",
+    "lift": "0 2px 4px rgba(41, 37, 31, 0.05), 0 24px 48px -24px rgba(41, 37, 31, 0.32)",
+    "soft": "0 1px 0 rgba(41, 37, 31, 0.06)"
+  },
+  "transitionTimingFunction": {
+    "editorial": "cubic-bezier(0.22, 1, 0.36, 1)"
+  },
+  "keyframes": {
+    "fade-up": {
+      "0%": { "opacity": "0", "transform": "translateY(10px)" },
+      "100%": { "opacity": "1", "transform": "translateY(0)" }
+    },
+    "fade-in": {
+      "0%": { "opacity": "0" },
+      "100%": { "opacity": "1" }
+    },
+    "shimmer": {
+      "0%": { "backgroundPosition": "-400px 0" },
+      "100%": { "backgroundPosition": "400px 0" }
+    }
+  },
+  "animation": {
+    "fade-up": "fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both",
+    "fade-in": "fade-in 0.4s ease-out both",
+    "shimmer": "shimmer 1.6s linear infinite"
+  },
+  "spacing": {
+    "0": "0px",
+    "1": "0.25rem",
+    "2": "0.5rem",
+    "3": "0.75rem",
+    "4": "1rem",
+    "5": "1.25rem",
+    "6": "1.5rem",
+    "8": "2rem",
+    "10": "2.5rem",
+    "12": "3rem",
+    "16": "4rem",
+    "20": "5rem",
+    "24": "6rem"
+  }
+}
